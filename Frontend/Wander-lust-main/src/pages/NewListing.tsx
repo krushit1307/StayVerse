@@ -79,7 +79,7 @@ export default function NewListing() {
     }
 
     try {
-      await axios.post('http://localhost:8080/api/listings', {
+      await axios.post('/api/listings', {
         title: formData.title,
         description: formData.description,
         location: formData.location,

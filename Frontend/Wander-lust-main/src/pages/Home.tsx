@@ -15,7 +15,7 @@ export default function Home() {
   useEffect(() => {
     const fetchListings = async () => {
       try {
-        const response = await axios.get('http://localhost:8080/api/listings', { timeout: 10000 });
+        const response = await axios.get('/api/listings', { timeout: 10000 });
         console.log("API Response:", response.data);
         const data = Array.isArray(response.data) ? response.data : 
                      (response.data && response.data.listings) ? response.data.listings : [];

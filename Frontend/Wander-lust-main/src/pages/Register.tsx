@@ -40,7 +40,7 @@ export default function Register() {
     }
 
     try {
-      await axios.post('http://localhost:8080/api/auth/signup', formData);
+      await axios.post('/api/auth/signup', formData);
       setStep(2);
       setCountdown(30);
     } catch (err: any) {
@@ -58,7 +58,7 @@ export default function Register() {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/signup/verify', {
+      const response = await axios.post('/api/auth/signup/verify', {
         email: formData.email,
         otp
       });

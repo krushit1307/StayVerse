@@ -36,7 +36,7 @@ export default function Bookings() {
 
     const fetchBookings = async () => {
       try {
-        const response = await axios.get('http://localhost:8080/api/bookings');
+        const response = await axios.get('/api/bookings');
         setTrips(response.data.trips || []);
         setReceived(response.data.received || []);
         setLoading(false);

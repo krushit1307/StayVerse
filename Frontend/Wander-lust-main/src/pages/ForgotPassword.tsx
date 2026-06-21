@@ -33,7 +33,7 @@ export default function ForgotPassword() {
     setSuccess('');
 
     try {
-      await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
+      await axios.post('/api/auth/forgot-password', { email });
       setStep(2);
       setCountdown(30);
       setSuccess('OTP has been sent to your email.');
@@ -59,7 +59,7 @@ export default function ForgotPassword() {
     }
 
     try {
-      await axios.post('http://localhost:8080/api/auth/reset-password', {
+      await axios.post('/api/auth/reset-password', {
         email,
         otp,
         newPassword

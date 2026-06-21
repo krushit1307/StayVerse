@@ -93,7 +93,7 @@ export default function ListingDetail() {
     setSubmittingReview(true);
 
     try {
-      const response = await axios.post(`http://localhost:8080/api/listings/${id}/reviews`, {
+      const response = await axios.post(`/api/listings/${id}/reviews`, {
         comment: newComment,
         rating: newRating,
       });
@@ -120,7 +120,7 @@ export default function ListingDetail() {
     if (!window.confirm('Are you sure you want to delete your review?')) return;
 
     try {
-      const response = await axios.delete(`http://localhost:8080/api/listings/${id}/reviews/${reviewId}`);
+      const response = await axios.delete(`/api/listings/${id}/reviews/${reviewId}`);
 
       // Update listing reviews and rating state
       setListing((prev: any) => ({
@@ -139,7 +139,7 @@ export default function ListingDetail() {
   useEffect(() => {
     const fetchListing = async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/api/listings/${id}`, { timeout: 10000 });
+        const response = await axios.get(`/api/listings/${id}`, { timeout: 10000 });
         setListing(response.data);
         setLoading(false);
       } catch (err) {
@@ -212,7 +212,7 @@ export default function ListingDetail() {
       const totalPrice = total + cleaningFee + serviceFee;
 
       // 1. Create order on backend
-      const orderRes = await axios.post('http://localhost:8080/api/bookings/order', {
+      const orderRes = await axios.post('/api/bookings/order', {
         amount: totalPrice
       });
 
@@ -229,7 +229,7 @@ export default function ListingDetail() {
         handler: async function (response: any) {
           try {
             // 3. Verify signature on backend
-            await axios.post('http://localhost:8080/api/bookings/verify', {
+            await axios.post('/api/bookings/verify', {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
@@ -267,7 +267,7 @@ export default function ListingDetail() {
   const handleDelete = async () => {
     if (window.confirm("Are you sure you want to delete this listing?")) {
       try {
-        await axios.delete(`http://localhost:8080/api/listings/${id}`);
+        await axios.delete(`/api/listings/${id}`);
         navigate('/');
       } catch (err) {
         console.error(err);

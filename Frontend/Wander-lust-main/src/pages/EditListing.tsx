@@ -24,7 +24,7 @@ export default function EditListing() {
   useEffect(() => {
     const fetchListing = async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/api/listings/${id}`);
+        const response = await axios.get(`/api/listings/${id}`);
         const listing = response.data;
         if (listing) {
           setFormData({
@@ -79,7 +79,7 @@ export default function EditListing() {
     }
 
     try {
-      await axios.put(`http://localhost:8080/api/listings/${id}`, {
+      await axios.put(`/api/listings/${id}`, {
         title: formData.title,
         description: formData.description,
         country: formData.country,

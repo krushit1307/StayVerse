@@ -30,7 +30,7 @@ export default function Login() {
       setLoading(true);
       setError('');
       try {
-        const res = await axios.post('http://localhost:8080/api/auth/google', {
+        const res = await axios.post('/api/auth/google', {
           credential: response.credential
         });
         login(res.data.user);
@@ -78,7 +78,7 @@ export default function Login() {
     setError('');
     
     try {
-      await axios.post('http://localhost:8080/api/auth/login', { email, password });
+      await axios.post('/api/auth/login', { email, password });
       setStep(2);
       setCountdown(30);
     } catch (err: any) {
@@ -96,7 +96,7 @@ export default function Login() {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/login/verify', {
+      const response = await axios.post('/api/auth/login/verify', {
         email,
         otp
       });
