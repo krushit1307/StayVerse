@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #FAFAF8;
+  --bg-cream: #FFF8F0;
+  --primary-coral: #FF6B6B;
+  --primary-orange: #FF8E53;
+  --secondary-teal: #0EA5E9;
+  --card-bg: #FFFFFF;
+  --text-dark: #1A1A2E;
+  --text-body: #4A4A68;
+  --footer-bg: #F5F0EB;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --border-radius: 12px;
+  --border-radius-pill: 9999px;
+  --font-family: 'Inter', sans-serif;
+  --gradient-primary: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Common Classes */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 10px 24px;
+  border-radius: var(--border-radius-pill);
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-dark);
+  padding: 10px 24px;
+  border-radius: var(--border-radius-pill);
+  font-weight: 500;
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--text-dark);
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.pill-input {
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius-pill);
+  padding: 12px 24px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.pill-input:focus {
+  border-color: var(--primary-coral);
+}
+
+.floating-label-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.floating-label-group input {
+  width: 100%;
+  padding: 20px 16px 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.floating-label-group label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 16px;
+  color: #888;
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+.floating-label-group input:focus {
+  border-color: var(--primary-coral);
+}
+
+.floating-label-group input:focus + label,
+.floating-label-group input:not(:placeholder-shown) + label {
+  top: 8px;
+  font-size: 12px;
+  color: var(--primary-coral);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
