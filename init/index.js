@@ -1,4 +1,9 @@
 const mongoose = require("mongoose");
+const dns = require("dns");
+
+// Set nameservers to Google DNS to resolve Atlas SRV records on Windows
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 const User = require("../models/user.js");
