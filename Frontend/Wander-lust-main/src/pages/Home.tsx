@@ -15,7 +15,7 @@ export default function Home() {
   useEffect(() => {
     const fetchListings = async () => {
       try {
-        const response = await axios.get('/api/listings', { timeout: 10000 });
+        const response = await axios.get('/api/listings', { timeout: 90000 });
         console.log("API Response:", response.data);
         const data = Array.isArray(response.data) ? response.data : 
                      (response.data && response.data.listings) ? response.data.listings : [];
@@ -38,19 +38,28 @@ export default function Home() {
   });
 
   if (loading) {
-    return <div className="text-center py-20 font-body text-xl">Loading extraordinary places...</div>;
+    return (
+      <div className="text-center py-20 font-body text-xl flex flex-col items-center justify-center gap-4">
+        <div>Loading extraordinary places...</div>
+        <div className="text-sm text-gray-500 max-w-md">
+          (Please wait, Render's free-tier server takes about a minute to wake up on the first load!)
+        </div>
+      </div>
+    );
   }
 
   if (error) {
     return (
-      <div className="text-center py-20 font-body">
-        <div className="text-red-500 text-xl mb-4">{error}</div>
-        <p className="text-gray-600 mb-4">Are you sure you started the backend server (node app.js)?</p>
+      <div className="text-center py-20 font-body px-6">
+        <div className="text-red-500 text-xl mb-4 font-bold">{error}</div>
+        <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+          If you are running locally, make sure your backend server is running (`node app.js`). If this is the deployed site, the server may still be waking up.
+        </p>
         <button 
           onClick={() => window.location.reload()} 
-          className="px-6 py-2 bg-[var(--primary-coral)] text-white rounded-full hover:bg-[var(--primary-orange)] transition-colors"
+          className="px-8 py-3 bg-[var(--primary-coral)] text-white rounded-full hover:bg-[var(--primary-orange)] transition-all font-semibold shadow-md active:scale-95 cursor-pointer"
         >
-          Try Again
+          Try Again / Refresh
         </button>
       </div>
     );

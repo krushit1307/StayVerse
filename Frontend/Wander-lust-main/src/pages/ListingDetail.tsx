@@ -139,7 +139,7 @@ export default function ListingDetail() {
   useEffect(() => {
     const fetchListing = async () => {
       try {
-        const response = await axios.get(`/api/listings/${id}`, { timeout: 10000 });
+        const response = await axios.get(`/api/listings/${id}`, { timeout: 90000 });
         setListing(response.data);
         setLoading(false);
       } catch (err) {
